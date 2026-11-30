@@ -1,0 +1,9 @@
+target,spec,score
+senior (CV AUC),skills only,0.583
+senior (CV AUC),archetype + controls,0.588
+senior (CV AUC),archetype + controls + skills,0.616
+senior (CV AUC),... + years + degree,0.673
+log salary (CV R2),skills only,0.114
+log salary (CV R2),archetype + controls,0.184
+log salary (CV R2),archetype + controls + skills,0.221
+log salary (CV R2),... + years + degree,0.285

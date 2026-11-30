@@ -1,0 +1,5 @@
+method,kmeans,ward,clara,fuzzy_argmax
+kmeans,1,0.291,0.387,0.575
+ward,0.291,1,0.27,0.272
+clara,0.387,0.27,1,0.382
+fuzzy_argmax,0.575,0.272,0.382,1

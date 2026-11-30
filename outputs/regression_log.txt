@@ -1,0 +1,173 @@
+Archetype names:
+  cluster                name    n
+1       1    sysadmin_network  779
+2       2  it_project_testing 1142
+3       3          devops_sre  557
+4       4     ml_data_science  482
+5       5       web_fullstack  948
+6       6    data_engineering  600
+7       7 software_generalist 1586
+8       8        analytics_bi  849
+9       9       contract_java  945
+
+Stated years of experience found in 65 % of postings | master/PhD mentioned in 12 %
+Reference archetype for all models: software_generalist 
+
+================ Q1. Logistic regression: senior (1) vs entry/associate (0) ================
+Postings with a seniority label: 5592 | share senior: 0.725 
+
+AIC  model A (archetype + controls): 6459.2 | model B (+ years, degree): 6227.7 
+McFadden pseudo-R2  A: 0.022 | B: 0.058 
+Likelihood-ratio test A vs B:
+Analysis of Deviance Table
+
+Model 1: senior ~ archetype + remote_flag + work_type2 + n_tech
+Model 2: senior ~ archetype + remote_flag + work_type2 + n_tech + has_years + 
+    req_years0 + masters_phd
+  Resid. Df Resid. Dev Df Deviance  Pr(>Chi)    
+1      5579     6433.2                          
+2      5576     6195.7  3    237.5 < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Odds ratios, model B (Wald 95% CI):
+                          term    OR    lo    hi     p
+1                  (Intercept) 2.824 2.227 3.581 0.000
+2        archetypeanalytics_bi 1.133 0.915 1.403 0.251
+3       archetypecontract_java 0.840 0.660 1.070 0.158
+4    archetypedata_engineering 1.434 1.080 1.904 0.013
+5          archetypedevops_sre 1.306 0.983 1.735 0.065
+6  archetypeit_project_testing 1.185 0.968 1.451 0.101
+7     archetypeml_data_science 1.538 1.119 2.115 0.008
+8    archetypesysadmin_network 0.913 0.731 1.142 0.426
+9       archetypeweb_fullstack 1.435 1.135 1.814 0.003
+10                 remote_flag 1.269 1.100 1.465 0.001
+11         work_type2Full-time 0.556 0.471 0.657 0.000
+12             work_type2Other 0.283 0.191 0.417 0.000
+13                      n_tech 1.016 0.996 1.036 0.127
+14                   has_years 0.360 0.291 0.444 0.000
+15                  req_years0 1.245 1.207 1.285 0.000
+16                 masters_phd 1.013 0.825 1.244 0.901
+
+VIF model B (multicollinearity, >5 is a concern):
+            GVIF Df GVIF^(1/(2*Df))
+archetype   1.45  8            1.02
+remote_flag 1.02  1            1.01
+work_type2  1.12  2            1.03
+n_tech      1.19  1            1.09
+has_years   2.83  1            1.68
+req_years0  2.82  1            1.68
+masters_phd 1.10  1            1.05
+
+================ Q2. Linear regression: log(salary) ================
+Postings with a usable salary: 2364 
+Median salary by archetype:
+    ml_data_science software_generalist          devops_sre    data_engineering       web_fullstack 
+             174750              155000              145000              140000              135000 
+      contract_java    sysadmin_network  it_project_testing        analytics_bi 
+             130000              125918              121794              115350 
+
+R2 / adj R2   model 1: 0.19 / 0.186 | model 2: 0.262 / 0.257 
+F test model 1 vs 2:
+Analysis of Variance Table
+
+Model 1: log_sal ~ archetype + senior_f + remote_flag + work_type2
+Model 2: log_sal ~ archetype + senior_f + remote_flag + work_type2 + n_tech + 
+    req_years0 + has_years + masters_phd
+  Res.Df    RSS Df Sum of Sq      F    Pr(>F)    
+1   2350 234.73                                  
+2   2346 213.86  4    20.877 57.255 < 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Breusch-Pagan test (H0: constant variance):
+
+	studentized Breusch-Pagan test
+
+data:  l2
+BP = 103.76, df = 17, p-value = 1.783e-14
+
+
+Effect on salary in % (exp(beta)-1), robust 95% CI, model 2:
+                          term          pct           lo           hi     p
+1                  (Intercept) 11583596.504 10972288.656 12228962.323 0.000
+2        archetypeanalytics_bi      -19.684      -23.095      -16.121 0.000
+3       archetypecontract_java      -10.494      -15.219       -5.505 0.000
+4    archetypedata_engineering       -7.905      -12.183       -3.418 0.001
+5          archetypedevops_sre       -1.777       -6.643        3.343 0.489
+6  archetypeit_project_testing      -17.355      -20.791      -13.770 0.000
+7     archetypeml_data_science       11.339        4.672       18.430 0.001
+8    archetypesysadmin_network      -17.800      -21.899      -13.486 0.000
+9       archetypeweb_fullstack      -10.950      -14.443       -7.313 0.000
+10              senior_fsenior       22.773       18.833       26.843 0.000
+11             senior_funknown       16.411       11.577       21.455 0.000
+12                 remote_flag       -2.199       -4.626        0.291 0.083
+13         work_type2Full-time        2.506       -0.394        5.490 0.091
+14             work_type2Other      -14.681      -23.256       -5.147 0.003
+15                      n_tech        0.486        0.116        0.856 0.010
+16                  req_years0        3.512        2.978        4.049 0.000
+17                   has_years      -11.697      -15.444       -7.784 0.000
+18                 masters_phd        5.795        1.884        9.855 0.003
+
+VIF model 2:
+            GVIF Df GVIF^(1/(2*Df))
+archetype   1.57  8            1.03
+senior_f    1.08  2            1.02
+remote_flag 1.03  1            1.01
+work_type2  1.21  2            1.05
+n_tech      1.17  1            1.08
+req_years0  2.60  1            1.61
+has_years   2.54  1            1.59
+masters_phd 1.12  1            1.06
+
+================ Q3. LASSO: predictive value of skills beyond the archetype ================
+
+Seniority - cross-validated AUC (0.5 = coin flip):
+          target                          spec score
+ senior (CV AUC)                   skills only 0.583
+ senior (CV AUC)          archetype + controls 0.588
+ senior (CV AUC) archetype + controls + skills 0.616
+ senior (CV AUC)          ... + years + degree 0.673
+
+LASSO (lambda.1se) kept 27 variables for seniority; strongest:
+                 variable   coef
+          work_type2Other -0.747
+                    mlops  0.478
+                   matlab -0.420
+      work_type2Full-time -0.388
+                has_years -0.385
+                      dbt  0.214
+                      cpp -0.195
+                   python -0.147
+              remote_flag  0.125
+               req_years0  0.124
+                  mongodb  0.120
+                  airflow  0.114
+            microservices  0.108
+ archetypeml_data_science  0.102
+                      gcp  0.079
+
+Salary - cross-validated R2 (share of log-salary variance predicted out of sample):
+             target                          spec score
+ log salary (CV R2)                   skills only 0.114
+ log salary (CV R2)          archetype + controls 0.184
+ log salary (CV R2) archetype + controls + skills 0.221
+ log salary (CV R2)          ... + years + degree 0.285
+
+LASSO (lambda.1se) kept 31 variables for salary; strongest (log points):
+                    variable   coef
+              senior_fsenior  0.153
+       archetypeanalytics_bi -0.114
+   archetypesysadmin_network -0.094
+             work_type2Other -0.082
+ archetypeit_project_testing -0.081
+            machine_learning  0.080
+             senior_funknown  0.077
+                         sql -0.068
+               deep_learning  0.066
+                      matlab -0.056
+                         dbt  0.050
+                        qlik -0.039
+                      csharp -0.037
+                      oracle -0.036
+                         nlp  0.031

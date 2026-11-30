@@ -1,0 +1,131 @@
+Step-2 dataset: 14699 postings x 73 skills
+Technical skills per posting:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  1.000   1.000   2.000   3.802   5.000  36.000 
+Kept (>= 2 technical skills): 9643 postings
+
+EEO boilerplate cut in 3923 postings ( 41 %)
+
+Vocabulary before trimming: 1148136 terms
+Vocabulary after trimming:  4124 terms
+Analysis set: 9643 postings x 4124 terms
+
+Most 'heavy' terms overall (check for leftover boilerplate!):
+         cloud            sql       security        project       engineer    application 
+     124.26884      119.59866      114.70951      113.09259      112.67184      111.59794 
+           aws          azure    engineering         python         system          using 
+     111.05495      111.00308      110.77864      110.20506      109.79948      109.40407 
+  applications       services           java        testing      developer       analysis 
+     108.42916      108.31999      107.56800      107.34313      106.38202      106.30579 
+          code   technologies  understanding        product          tools         client 
+     106.21903      105.86125      104.83800      104.83466      104.14695      103.71332 
+infrastructure    integration     technology    performance       platform            web 
+     102.75239      102.19077      101.56495      101.47478      101.45777      101.22407 
+   programming    description           like       projects        science        develop 
+     101.20424      100.34878      100.34343      100.31299      100.25482      100.02599 
+  architecture          teams    information     developing 
+      99.98228       99.97513       99.93081       99.64199 
+
+Variance explained by the first 5 SVD dims (%): 5.8 1 0.7 0.6 0.5 
+Cumulative, all 50 dims (%): 18.3 
+
+k selection (k-means on SVD space):
+  k silhouette      wss
+  2     0.0725 5992.397
+  3     0.0447 5753.808
+  4     0.0542 5566.249
+  5     0.0602 5395.652
+  6     0.0645 5276.592
+  7     0.0644 5169.005
+  8     0.0638 5065.055
+  9     0.0689 4974.428
+ 10     0.0715 4889.536
+ 11     0.0726 4810.639
+ 12     0.0806 4726.850
+Reminder: silhouette <= 0.25 = no real structure; text usually gives 0.05-0.15.
+K_FINAL chosen automatically (best silhouette in 4..10): 10 
+
+Cluster sizes, k-means:
+lab
+   1    2    3    4    5    6    7    8    9   10 
+1916 1421  872  593  642 1355  151  590 1216  887 
+Cluster sizes, Ward:
+lab_w
+   1    2    3    4    5    6    7    8    9   10 
+1463  956 1229  374 1482 1241 1853  358  544  143 
+ARI k-means vs Ward: 0.314 
+Cophenetic correlation (Ward): 0.313 
+Silhouette, final k-means (k = 10 ): 0.076 
+Silhouette by cluster:
+    1     2     3     4     5     6     7     8     9    10 
+0.063 0.021 0.111 0.108 0.089 0.111 0.392 0.100 0.024 0.073 
+
+Stability over 30 resamples (80% of postings):
+  mean ARI vs reference: 0.741 
+  mean Jaccard per cluster (>0.75 stable, <0.6 weak):
+ [1] 0.83 0.63 0.88 0.66 0.85 0.87 0.23 0.82 0.70 0.77
+
+Salary: usable (25k-600k USD) for 2904 postings ( 30.1 %)
+
+ HOURLY MONTHLY  YEARLY 
+    797      18    2089 
+
+======== Cluster 1 | n = 1916 ( 19.9 % ) ========
+Top terms : people, culture, employees, we’re, world, every, customers, help, engineering, make, product, you’ll 
+Skills (over-represented, lift): cpp x2.4, java x1.4, machine_learning x1.3, aws x1.2, cicd x1.2, kubernetes x1.2, javascript x1.2, linux x1.2 
+Frequent titles: Senior Software Engineer | Software Engineer | Software Engineer II 
+Senior share: 0.69 | remote share: 0.25 | median salary: 152500 (n = 815 )
+
+======== Cluster 2 | n = 1421 ( 14.7 % ) ========
+Top terms : developer, java, web, javascript, net, react, spring, angular, api, stack, restful, full_stack 
+Skills (over-represented, lift): typescript x3.7, javascript x3.2, microservices x3.2, nosql x2.6, api x2.5, csharp x2.4, postgres x2.3, java x2.3 
+Frequent titles: Senior Software Engineer | Software Engineer | Full Stack Engineer 
+Senior share: 0.77 | remote share: 0.29 | median salary: 134604 (n = 286 )
+
+======== Cluster 3 | n = 872 ( 9 % ) ========
+Top terms : analytics, insights, analyst, tableau, dashboards, visualization, reporting, actionable, analysis, data_analysis, reports, analytical 
+Skills (over-represented, lift): tableau x6, visualization x4.8, dashboards x4.7, sas_sw x4.2, power_bi x4.1, r_lang x3.5, statistics x3.2, forecasting x2.8 
+Frequent titles: Data Analyst | Business Analyst | Senior Data Analyst 
+Senior share: 0.72 | remote share: 0.27 | median salary: 119600 (n = 310 )
+
+======== Cluster 4 | n = 593 ( 6.1 % ) ========
+Top terms : devops, terraform, kubernetes, infrastructure, cloud, aws, docker, azure, automation, infrastructure_code, devops_engineer, ansible 
+Skills (over-represented, lift): terraform x8.1, kubernetes x5.4, docker x5.1, devops x4.4, bash x4.2, cicd x3.7, gcp x3.2, git x2.6 
+Frequent titles: DevOps Engineer | Site Reliability Engineer | Cloud Engineer 
+Senior share: 0.79 | remote share: 0.38 | median salary: 145000 (n = 141 )
+
+======== Cluster 5 | n = 642 ( 6.7 % ) ========
+Top terms : etl, data_engineer, spark, data_pipelines, data_modeling, snowflake, databricks, warehousing, data_engineering, pipelines, azure_data, data_warehousing 
+Skills (over-represented, lift): databricks x7.8, airflow x7.1, etl x7.1, data_warehouse x7, snowflake x6.9, redshift x6.5, spark x6, hadoop x5.4 
+Frequent titles: Data Engineer | Senior Data Engineer | Data Architect 
+Senior share: 0.79 | remote share: 0.31 | median salary: 140000 (n = 159 )
+
+======== Cluster 6 | n = 1355 ( 14.1 % ) ========
+Top terms : excel, project, duties, word, assigned, reporting, office, safety, activities, reports, equipment, manager 
+Skills (over-represented, lift): excel x3.3, forecasting x2.9, reporting x2.3, statistics x1.8, sql x0.4 
+Frequent titles: Project Manager | Senior Project Manager | Business Analyst 
+Senior share: 0.6 | remote share: 0.14 | median salary: 99840 (n = 447 )
+
+======== Cluster 7 | n = 151 ( 1.6 % ) ========
+Top terms : dice, via_dice, dice_leading, leading_career, destination_tech, careers_client, following_via, dice_today, career_destination, tech_experts, experts_every, stage_careers 
+Skills (over-represented, lift): kubernetes x1.4, git x1.3, csharp x1.3, cicd x1.3, devops x1.3, docker x1.2, oracle x1.2, dashboards x1.2 
+Frequent titles: Business Analyst | Cloud Network Engineer | Java Developer 
+Senior share: 0.45 | remote share: 0.23 | median salary: 134420 (n = 29 )
+
+======== Cluster 8 | n = 590 ( 6.1 % ) ========
+Top terms : machine_learning, machine, learning, models, algorithms, data_science, deep_learning, scientist, pytorch, statistics, data_scientist, tensorflow 
+Skills (over-represented, lift): tensorflow x13.9, pytorch x13.8, scikit_learn x12.9, deep_learning x12.7, nlp x12.3, llm x10.3, mlops x9.7, computer_vision x8.9 
+Frequent titles: Data Scientist | Machine Learning Engineer | Senior Data Scientist 
+Senior share: 0.73 | remote share: 0.34 | median salary: 170000 (n = 187 )
+
+======== Cluster 9 | n = 1216 ( 12.6 % ) ========
+Top terms : oracle, test, testing, functional, integration, sql, user, project, solution, system, application, developer 
+Skills (over-represented, lift): oracle x2.4, api x1.5, csharp x1.4, sql x1.3, reporting x1.1, javascript x1, devops x1, java x1 
+Frequent titles: Business Analyst | Software Engineer | Application Developer 
+Senior share: 0.77 | remote share: 0.3 | median salary: 120320 (n = 278 )
+
+======== Cluster 10 | n = 887 ( 9.2 % ) ========
+Top terms : network, windows, security, linux, administration, server, directory, configuration, active_directory, troubleshooting, infrastructure, administrator 
+Skills (over-represented, lift): linux x3.5, bash x3.2, azure x2, aws x1.3, oracle x1.3, python x1, sql x0.8, reporting x0.8 
+Frequent titles: Network Engineer | Database Administrator | System Engineer 
+Senior share: 0.69 | remote share: 0.19 | median salary: 127500 (n = 252 )

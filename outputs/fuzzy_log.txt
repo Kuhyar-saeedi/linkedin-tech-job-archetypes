@@ -1,0 +1,105 @@
+Postings: 7888 | LSA dimensions: 50 | archetypes: 9 
+Fuzzy c-means runs on the first 10 principal components of the LSA space ( 43.7 % of its variance)
+
+Sensitivity to the fuzzifier m (c = 9 ,  10 dimensions):
+    m    PC   NPC           XB median_max_u ARI_vs_kmeans
+ 1.05 0.943 0.935 8.343000e-01        1.000         0.751
+ 1.10 0.879 0.864 8.353000e-01        0.994         0.749
+ 1.15 0.807 0.783 8.366000e-01        0.959         0.746
+ 1.20 0.726 0.692 8.463000e-01        0.886         0.735
+ 1.30 0.545 0.489 9.081000e-01        0.691         0.689
+ 1.40 0.370 0.291 1.338800e+00        0.506         0.575
+ 1.50 0.173 0.069 2.927437e+05        0.224         0.441
+ 2.00 0.111 0.000 6.910901e+08        0.111         0.159
+m -> 1: crisp, almost hard clustering | large m: memberships -> 1/c =  0.111  (collapse)
+M_FUZZ chosen automatically = the fuzziest m with 0.15 <= NPC <= 0.85: 1.4 
+
+Fuzzy c-means validity indices (m = 1.4 ):
+  c     PC    NPC     PE     XB
+  2 0.6115 0.2230 0.5726 2.8436
+  3 0.4454 0.1681 0.9324 4.4358
+  4 0.4295 0.2394 1.0678 1.8337
+  5 0.3916 0.2396 1.2162 2.4798
+  6 0.3649 0.2378 1.3327 1.8925
+  7 0.3681 0.2628 1.3785 1.8259
+  8 0.3676 0.2772 1.4270 1.4074
+  9 0.3700 0.2913 1.4612 1.3411
+ 10 0.3700 0.3000 1.4956 1.1638
+ 11 0.3593 0.2952 1.5513 1.3665
+ 12 0.3530 0.2941 1.5982 1.2546
+PC/NPC: higher = crisper | PE: lower = crisper | XB: lower = better compact+separated.
+ PC/NPC/PE favour small c by construction - read them with XB and the shape of the curve.
+
+Final fuzzy solution c = 9 m = 1.4 :
+    PC    NPC     PE     XB 
+0.3700 0.2912 1.4613 1.3388 
+Maximum membership: median 0.506 | mean 0.529 | uniform 1/c would be 0.111 
+Share of postings with max membership < 0.5 ('hybrids'): 49.1 %
+Share with max membership >= 0.8 ('pure'): 10.4 %
+
+How crisp is each archetype (by its fuzzy hard assignment)?
+           archetype    n mean_max_u pct_hybrid
+        analytics_bi  828      0.611       34.1
+    data_engineering  649      0.569       41.9
+ software_generalist 1013      0.553       45.3
+    sysadmin_network 1044      0.552       45.4
+       web_fullstack  850      0.530       46.5
+     ml_data_science  701      0.522       46.4
+       contract_java  964      0.520       49.4
+  it_project_testing  910      0.485       58.1
+          devops_sre  929      0.430       71.4
+
+Most overlapping archetype pairs (normalised joint membership):
+                  a                   b overlap
+ it_project_testing          devops_sre   0.440
+ it_project_testing software_generalist   0.418
+      web_fullstack       contract_java   0.401
+         devops_sre       web_fullstack   0.342
+   sysadmin_network          devops_sre   0.316
+ it_project_testing     ml_data_science   0.315
+         devops_sre       contract_java   0.288
+    ml_data_science software_generalist   0.276
+         devops_sre software_generalist   0.257
+         devops_sre        analytics_bi   0.257
+Least overlapping pairs:
+                a                   b overlap
+ sysadmin_network software_generalist   0.129
+ data_engineering software_generalist   0.112
+    web_fullstack        analytics_bi   0.094
+     analytics_bi       contract_java   0.091
+ sysadmin_network        analytics_bi   0.088
+
+Examples of the most hybrid postings (max membership <= 0.29 ):
+                                                     title               main              second max_u
+            Senior Software Engineer-(Mainframe/ SQL/ ETL) it_project_testing software_generalist 0.257
+                                             Data Engineer   data_engineering          devops_sre 0.202
+                    Financial Reporting Solution Architect       analytics_bi          devops_sre 0.257
+ Data Visualization Engineer (Infrastructure & Automation)   sysadmin_network       web_fullstack 0.251
+                  Software Simulation Engineer (Clearance)    ml_data_science  it_project_testing 0.182
+                                             C++ Developer it_project_testing     ml_data_science 0.265
+                               EDVT Optics Tuning Engineer   sysadmin_network          devops_sre 0.259
+                                 MS Dynamics CRM Developer      web_fullstack    data_engineering 0.257
+                                      Salesforce Developer         devops_sre    sysadmin_network 0.268
+                             AVP - IT Application Security         devops_sre  it_project_testing 0.282
+                                         Software Engineer   sysadmin_network       web_fullstack 0.289
+ Tableau Developer-Wichita, KS(Onsite&Need on our W2 Only)       analytics_bi    data_engineering 0.230
+
+Most frequent (main, second) pairs among all postings:
+
+software_generalist -> it_project_testing            sysadmin_network -> devops_sre 
+                                      584                                       508 
+           contract_java -> web_fullstack            web_fullstack -> contract_java 
+                                      486                                       423 
+it_project_testing -> software_generalist          devops_sre -> it_project_testing 
+                                      366                                       294 
+        sysadmin_network -> contract_java                analytics_bi -> devops_sre 
+                                      246                                       228 
+
+Pairwise ARI between four clustering methods (same data, same K):
+             kmeans  ward clara fuzzy_argmax
+kmeans        1.000 0.291 0.387        0.575
+ward          0.291 1.000 0.270        0.272
+clara         0.387 0.270 1.000        0.382
+fuzzy_argmax  0.575 0.272 0.382        1.000
+
+Mean silhouette (full LSA space):  k-means 0.064 | Ward 0.051 | CLARA 0.061 | fuzzy argmax 0.053 

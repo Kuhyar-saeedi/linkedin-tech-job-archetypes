@@ -1,0 +1,81 @@
+Postings: 7888 | dimensions: 50 | archetypes: 9 
+
+Fuzzy c-means validity indices (m = 1.5 ):
+  c     PC NPC     PE          XB
+  2 0.5000   0 0.6931    14978769
+  3 0.3333   0 1.0986   513318089
+  4 0.2500   0 1.3863   268906841
+  5 0.2000   0 1.6094  1161974122
+  6 0.1667   0 1.7918  3648221588
+  7 0.1429   0 1.9459  9387338764
+  8 0.1250   0 2.0794 85036592544
+  9 0.1111   0 2.1972 56781477811
+ 10 0.1000   0 2.3026 43439156248
+ 11 0.0909   0 2.3979 58174675275
+ 12 0.0833   0 2.4849 26366266327
+PC/NPC: higher = crisper | PE: lower = crisper | XB: lower = better compact+separated.
+ Note PC/NPC/PE favour small c by construction - read them with XB and with the shape of the curve.
+
+Final fuzzy solution c = 9 m = 1.5 :
+          PC          NPC           PE           XB 
+1.111000e-01 0.000000e+00 2.197200e+00 8.884865e+10 
+Maximum membership: median 0.111 | mean 0.111 | uniform 1/c would be 0.111 
+Share of postings with max membership < 0.5 ('hybrids'): 100 %
+Share with max membership >= 0.8 ('pure'): 0 %
+
+Sensitivity to the fuzzifier m (c = 9 ):
+   m    PC   NPC          XB median_max_u ARI_vs_kmeans
+ 1.2 0.156 0.051  1471934662        0.133         0.305
+ 1.5 0.111 0.000 88848652255        0.111         0.174
+ 2.0 0.111 0.000 18378917256        0.111         0.139
+ 3.0 0.111 0.000  1101693557        0.111         0.097
+With m = 2-3 in 50 dimensions memberships approach 1/c: the fuzzy solution stops carrying information.
+
+How crisp is each archetype (by its fuzzy hard assignment)?
+           archetype    n mean_max_u pct_hybrid
+    sysadmin_network   41      0.111        100
+          devops_sre   13      0.111        100
+     ml_data_science    7      0.111        100
+       web_fullstack   50      0.111        100
+    data_engineering   13      0.111        100
+ software_generalist   78      0.111        100
+        analytics_bi 3833      0.111        100
+       contract_java 3853      0.111        100
+  it_project_testing    0         NA         NA
+
+Most overlapping archetype pairs (normalised joint membership):
+                  a                  b overlap
+   sysadmin_network it_project_testing       1
+   sysadmin_network         devops_sre       1
+ it_project_testing         devops_sre       1
+   sysadmin_network    ml_data_science       1
+ it_project_testing    ml_data_science       1
+         devops_sre    ml_data_science       1
+   sysadmin_network      web_fullstack       1
+ it_project_testing      web_fullstack       1
+         devops_sre      web_fullstack       1
+    ml_data_science      web_fullstack       1
+
+Examples of strongly hybrid postings (max membership < 0.4):
+                                              title          main              second max_u
+                                   Report Developer  analytics_bi software_generalist 0.111
+                           Software Design Engineer contract_java          devops_sre 0.111
+                            Dev/Research Engineer 2  analytics_bi software_generalist 0.111
+                        Sr. Director of Engineering  analytics_bi software_generalist 0.111
+                   Staff Engineer - Web Engineering  analytics_bi software_generalist 0.111
+                             backend Java developer contract_java          devops_sre 0.111
+ Disruptive Computing & Networking Software Manager  analytics_bi software_generalist 0.111
+                                    Systems Analyst  analytics_bi software_generalist 0.111
+                          Sr. Application Developer  analytics_bi software_generalist 0.111
+                                Snowflake Developer contract_java          devops_sre 0.111
+                                  Database Engineer contract_java          devops_sre 0.111
+                        Principal Software Engineer  analytics_bi software_generalist 0.111
+
+Pairwise ARI between four clustering methods (same data, same K):
+             kmeans  ward clara fuzzy_argmax
+kmeans        1.000 0.291 0.387        0.155
+ward          0.291 1.000 0.270        0.121
+clara         0.387 0.270 1.000        0.130
+fuzzy_argmax  0.155 0.121 0.130        1.000
+
+Mean silhouette:  k-means 0.064 | Ward 0.051 | CLARA 0.061 | fuzzy argmax -0.052 

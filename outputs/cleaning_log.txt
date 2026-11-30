@@ -1,0 +1,66 @@
+Postings loaded: 123849 
+
+In scope ( tech ): 25916 postings
+  of which IT-tagged: 25256 | data/ML title: 2071 
+Removed 96 postings with missing/very short description
+Removed 1782 duplicate postings (same company, title, text)
+Postings after cleaning: 24038 
+
+Skills in dictionary: 99 
+
+Top 25 skills (share of postings):
+  communication   collaboration degree_bachelor      leadership problem_solving    stakeholders 
+           65.0            50.4            41.5            31.1            23.1            22.5 
+      reporting           agile    project_mgmt             sql          python           excel 
+           15.7            15.0            14.5            14.4            13.4            12.3 
+            aws           azure             api      networking            java      javascript 
+           10.1             9.8             9.6             8.3             8.3             6.6 
+  degree_master            cicd   cybersecurity         testing      statistics             git 
+            6.4             6.1             6.0             6.0             5.8             5.8 
+         devops 
+            5.8 
+
+Dropped (< 1 % of postings): llm, deep_learning, pytorch, data_mining, tensorflow, matlab, ruby, redshift, php, computer_vision, airflow, predictive, bigquery, clustering, mlops, qlik, scikit_learn, pandas, dbt, numpy, looker, time_series, spss, alteryx, keras, xgboost 
+
+Skills per posting:
+   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  0.000   0.000   1.000   2.325   3.000  36.000 
+Postings with 0 skills detected: 9339 (removed)
+
+Final dataset: 14699 postings x 73 skills
+
+Seniority (1 = mid-senior/director/exec, 0 = entry/associate/intern):
+
+   0    1 <NA> 
+3744 7039 3916 
+
+Remote flag:
+
+    0     1 
+11316  3383 
+
+Salary (USD, normalized) - available for 30.2 % of postings:
+     Min.   1st Qu.    Median      Mean   3rd Qu.      Max.       NAs 
+        0     91425    125000    319261    160000 286000000     10265 
+
+Median salary by pay_period (check the scale is yearly!):
+         BIWEEKLY   HOURLY  MONTHLY   YEARLY 
+      NA  2096744   112320    96426   131000 
+
+Top 15 skill pairs by Jaccard similarity (min 100 postings):
+       skill_a        skill_b    n jaccard
+    tensorflow        pytorch  153   0.640
+        docker     kubernetes  571   0.485
+ deep_learning        pytorch  110   0.351
+ deep_learning     tensorflow  102   0.330
+           aws          azure 1098   0.299
+       tableau       power_bi  320   0.292
+         spark         hadoop  173   0.291
+           etl data_warehouse  366   0.291
+           llm          genai  107   0.281
+          cicd         devops  628   0.280
+           git           cicd  623   0.277
+         scala          spark  165   0.262
+       tableau  visualization  329   0.256
+           aws            gcp  679   0.247
+        python            sql 1290   0.239

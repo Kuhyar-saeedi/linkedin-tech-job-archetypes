@@ -1,0 +1,10 @@
+archetype,n,mean_max_u,pct_hybrid
+sysadmin_network,1044,0.552,45.4
+it_project_testing,910,0.485,58.1
+devops_sre,929,0.43,71.4
+ml_data_science,701,0.522,46.4
+web_fullstack,850,0.53,46.5
+data_engineering,649,0.569,41.9
+software_generalist,1013,0.553,45.3
+analytics_bi,828,0.611,34.1
+contract_java,964,0.52,49.4

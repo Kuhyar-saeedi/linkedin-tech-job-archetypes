@@ -1,0 +1,10 @@
+cluster,n,pct,top_terms,top_skills,senior_share,remote_share,median_salary,n_salary,jaccard_stability,silhouette
+1,779,9.9,"network, windows, administration, linux, server, security","linux, bash, azure, oracle, aws",0.692,0.19,125918,208,0.74,0.074
+2,1142,14.5,"project, system, testing, test, processes, functional","excel, oracle, csharp, reporting, power_bi",0.736,0.255,121794,299,0.72,0.045
+3,557,7.1,"devops, terraform, infrastructure, kubernetes, cloud, docker","terraform, kubernetes, docker, devops, bash",0.775,0.364,145000,135,0.64,0.097
+4,482,6.1,"machine_learning, machine, learning, models, algorithms, deep_learning","pytorch, tensorflow, deep_learning, scikit_learn, nlp",0.78,0.349,174750,152,0.83,0.123
+5,948,12,"javascript, web, react, developer, net, css","typescript, javascript, mysql, api, postgres",0.776,0.378,135000,229,0.85,0.06
+6,600,7.6,"etl, data_modeling, data_engineer, data_pipelines, modeling, snowflake","databricks, data_warehouse, etl, snowflake, redshift",0.795,0.322,140000,159,0.89,0.09
+7,1586,20.1,"customers, may, products, career, eligible, product","cpp, machine_learning, java, linux, kubernetes",0.677,0.241,155000,729,0.82,0.055
+8,849,10.8,"analytics, insights, statistical, analysis, reporting, tableau","sas_sw, tableau, r_lang, statistics, visualization",0.691,0.233,115350,318,0.8,0.123
+9,945,12,"java, developer, spring, title, onsite, oracle","kafka, microservices, java, oracle, nosql",0.711,0.215,130000,135,0.77,-0.023

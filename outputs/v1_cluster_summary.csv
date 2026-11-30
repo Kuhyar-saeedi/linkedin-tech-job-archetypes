@@ -1,0 +1,11 @@
+cluster,n,pct,top_terms,top_skills,senior_share,remote_share,median_salary,n_salary,jaccard_stability,silhouette
+1,1916,19.9,"people, culture, employees, we’re, world, every","cpp, java, machine_learning, aws, cicd",0.687,0.252,152500,815,0.83,0.063
+2,1421,14.7,"developer, java, web, javascript, net, react","typescript, javascript, microservices, nosql, api",0.767,0.289,134604,286,0.63,0.021
+3,872,9,"analytics, insights, analyst, tableau, dashboards, visualization","tableau, visualization, dashboards, sas_sw, power_bi",0.72,0.268,119600,310,0.88,0.111
+4,593,6.1,"devops, terraform, kubernetes, infrastructure, cloud, aws","terraform, kubernetes, docker, devops, bash",0.793,0.381,145000,141,0.66,0.108
+5,642,6.7,"etl, data_engineer, spark, data_pipelines, data_modeling, snowflake","databricks, airflow, etl, data_warehouse, snowflake",0.789,0.313,140000,159,0.85,0.089
+6,1355,14.1,"excel, project, duties, word, assigned, reporting","excel, forecasting, reporting, statistics, sql",0.601,0.143,99840,447,0.87,0.111
+7,151,1.6,"dice, via_dice, dice_leading, leading_career, destination_tech, careers_client","kubernetes, git, csharp, cicd, devops",0.453,0.225,134420,29,0.23,0.392
+8,590,6.1,"machine_learning, machine, learning, models, algorithms, data_science","tensorflow, pytorch, scikit_learn, deep_learning, nlp",0.732,0.341,170000,187,0.82,0.1
+9,1216,12.6,"oracle, test, testing, functional, integration, sql","oracle, api, csharp, sql, reporting",0.769,0.296,120320,278,0.7,0.024
+10,887,9.2,"network, windows, security, linux, administration, server","linux, bash, azure, aws, oracle",0.69,0.186,127500,252,0.77,0.073

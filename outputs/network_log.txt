@@ -1,0 +1,76 @@
+Postings: 7888 | skills in the network: 73 
+Skill pairs: 2628 | pairs never seen together: 135 
+
+Sensitivity to the Jaccard threshold:
+ JMIN nodes edges density components communities modularity
+ 0.03    72   699   0.273          1           3      0.433
+ 0.05    71   530   0.213          1           3      0.465
+ 0.08    66   344   0.160          2           6      0.525
+ 0.10    64   268   0.133          1           5      0.579
+ 0.15    54   134   0.094          3           6      0.637
+ 0.20    43    56   0.062          6           9      0.729
+Low threshold = hairball (dense, low modularity); high = fragments into islands.
+
+Final network (JMIN = 0.1 ):  64 nodes, 268 edges, density 0.133 , components 1 
+
+Top 10 by degree (number of partners):
+      skill        group prevalence degree
+     python     language     0.3943     18
+     docker cloud_devops     0.1037     18
+ kubernetes cloud_devops     0.1171     17
+        sql     language     0.4064     16
+       java     language     0.2399     16
+        aws cloud_devops     0.2921     16
+        git cloud_devops     0.1711     15
+        etl     data_eng     0.1201     14
+      azure cloud_devops     0.2699     14
+       cicd cloud_devops     0.1823     14
+
+Top 10 by betweenness (BRIDGES between areas):
+            skill        group prevalence betweenness
+ machine_learning     ml_stats     0.1275       0.324
+           python     language     0.3943       0.323
+              sql     language     0.4064       0.169
+            spark     data_eng     0.0617       0.128
+       tensorflow     ml_stats     0.0241       0.113
+              etl     data_eng     0.1201       0.110
+       statistics     ml_stats     0.1256       0.083
+              aws cloud_devops     0.2921       0.070
+             java     language     0.2399       0.066
+     scikit_learn     ml_stats     0.0122       0.062
+
+Top 10 by eigenvector centrality (connected to well-connected skills):
+      skill        group prevalence eigen
+ kubernetes cloud_devops     0.1171 1.000
+        aws cloud_devops     0.2921 0.990
+     docker cloud_devops     0.1037 0.957
+       cicd cloud_devops     0.1823 0.957
+        git cloud_devops     0.1711 0.859
+     devops cloud_devops     0.1662 0.826
+      azure cloud_devops     0.2699 0.816
+       java     language     0.2399 0.767
+        api     data_eng     0.2361 0.759
+     python     language     0.3943 0.661
+
+Correlation of degree with prevalence (are hubs just popular skills?): 0.82 (Spearman)
+
+Louvain communities: 5 | modularity: 0.579 
+Community 1 ( 20 skills ): python, java, javascript, typescript, cpp, csharp, bash, nosql, api, aws, azure, gcp, docker, kubernetes, terraform, git, cicd, linux, devops, microservices 
+Community 2 ( 18 skills ): sql, r_lang, excel, tableau, power_bi, qlik, spss, dashboards, reporting, visualization, sas_sw, dbt, snowflake, etl, data_warehouse, data_modeling, statistics, forecasting 
+Community 3 ( 8 skills ): scala, spark, hadoop, kafka, airflow, databricks, redshift, bigquery 
+Community 4 ( 5 skills ): php, postgres, mysql, mongodb, oracle 
+Community 5 ( 13 skills ): machine_learning, deep_learning, nlp, computer_vision, tensorflow, pytorch, scikit_learn, pandas, numpy, keras, llm, genai, mlops 
+
+Assortativity by dictionary group (do skills link within their own group?): 0.46 
+
+Network community (rows) vs text cluster where the skill is most over-represented (cols):
+         text_cluster
+community  1  3  4  5  6  7  8  9
+        1  1 10  1  4  1  1  0  2
+        2  0  0  0  0  7  0 11  0
+        3  0  0  1  0  6  0  0  1
+        4  0  0  0  4  0  0  0  1
+        5  0  0 13  0  0  0  0  0
+ARI(network community, dominant text cluster): 0.476 
+(Different units - skills vs postings - so a moderate ARI is expected;
+ the table is the real evidence: do the same skills show up together?)

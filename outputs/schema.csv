@@ -1,0 +1,34 @@
+column,class,pct_missing,example
+job_id,character,0,921716
+company_name,character,1.4,Corcoran Sawyer Smith
+title,character,0,Marketing Coordinator
+description,character,0,Job descriptionA leading real estate firm in New Jersey is s
+max_salary,numeric,75.9,20
+pay_period,character,70.9,HOURLY
+location,character,0,"Princeton, NJ"
+company_id,numeric,1.4,2774458
+views,numeric,1.4,20
+med_salary,numeric,94.9,350
+min_salary,numeric,75.9,17
+formatted_work_type,character,0,Full-time
+applies,numeric,81.2,2
+original_listed_time,numeric,0,1713397508000
+remote_allowed,numeric,87.7,1
+job_posting_url,character,0,https://www.linkedin.com/jobs/view/921716/?trk=jobs_biz_prem
+application_url,character,29.6,www.childrensnebraska.org
+application_type,character,0,ComplexOnsiteApply
+expiry,numeric,0,1715989508000
+closed_time,numeric,99.1,1713207715000
+formatted_experience_level,character,23.7,Entry level
+skills_desc,character,98,"Requirements: 
+
+We are seeking a College or Graduate Student"
+listed_time,numeric,0,1713397508000
+posting_domain,character,32.3,arrowstaffingservices.thejobnetwork.com
+sponsored,integer,0,0
+work_type,character,0,FULL_TIME
+currency,character,70.9,USD
+compensation_type,character,70.9,BASE_SALARY
+normalized_salary,numeric,70.9,38480
+zip_code,integer,16.9,8540
+fips,integer,22.1,34021
